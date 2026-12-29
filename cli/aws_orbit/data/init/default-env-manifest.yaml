@@ -1,0 +1,49 @@
+Name: ${name}
+ScratchBucketArn: !SSM ${/orbit-f/${name}/resources::ScratchBucketArn}
+UserPoolId: !SSM ${/orbit-f/${name}/resources::UserPoolId}
+SharedEfsFsId: !SSM ${/orbit-f/${name}/resources::SharedEfsFsId}
+SharedEfsSgId: !SSM ${/orbit-f/${name}/resources::SharedEfsSgId}
+InstallSsmAgent: true
+Networking:
+    VpcId: !SSM ${/orbit-f/${name}/resources::VpcId}
+    PublicSubnets: !SSM ${/orbit-f/${name}/resources::PublicSubnets}
+    PrivateSubnets: !SSM ${/orbit-f/${name}/resources::PrivateSubnets}
+    IsolatedSubnets: !SSM ${/orbit-f/${name}/resources::IsolatedSubnets}
+    Data:
+        InternetAccessible: !ENV ${INTERNET_ACCESSIBLE::true}
+        NodesSubnets: !SSM ${/orbit-f/${name}/resources::NodesSubnets}
+    Frontend:
+        LoadBalancersSubnets: !SSM ${/orbit-f/${name}/resources::LoadBalancersSubnets}
+        SslCertArn: !SSM ${/orbit-f/${name}/resources::SslCertArn}
+Images:
+    JupyterUser:
+        Repository: ${account_id}.dkr.ecr.${region}.amazonaws.com/orbit-${name}/jupyter-user
+        Version: latest
+    OrbitController:
+        Repository: ${account_id}.dkr.ecr.${region}.amazonaws.com/orbit-${name}/orbit-controller
+        Version: latest
+    UtilityData:
+        Repository: ${account_id}.dkr.ecr.${region}.amazonaws.com/orbit-${name}/utility-data
+        Version: latest
+ManagedNodegroups:
+-   Name: primary-compute
+    InstanceType: m5.2xlarge
+    LocalStorageSize: 128
+    NodesNumDesired: 1
+    NodesNumMax: 4
+    NodesNumMin: 0
+    Labels:
+        instance-type: m5.2xlarge
+Teams:
+-   Name: sample-admin
+    Policies:
+    - None
+    GrantSudo: true
+    Fargate: false
+    K8Admin: true
+    JupyterhubInboundRanges:
+    - 0.0.0.0/0
+    EfsLifeCycle: AFTER_7_DAYS
+    Plugins: !include common_plugins.yaml
+    AuthenticationGroups:
+    - sample-admin

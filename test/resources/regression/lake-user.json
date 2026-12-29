@@ -1,0 +1,18 @@
+{
+    "compute": {
+        "node_type": "ec2",
+        "container": {
+            "p_concurrent" :1
+        },
+        "podsetting":"orbit-runner-support-small"
+    },
+    "tasks":  [
+        {
+            "notebookName": "run-user-regression-notebooks.ipynb",
+            "sourcePath": "/home/jovyan/shared/samples/notebooks/Z-Tests",
+            "targetPath": "/home/jovyan/shared/regression/notebooks/Z-Tests/",
+            "params": {
+            }
+        }
+    ]
+}

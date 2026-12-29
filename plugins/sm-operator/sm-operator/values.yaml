@@ -1,0 +1,14 @@
+# Default values.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+namespace: ${team}
+team: ${team}
+nameOverride: ${plugin_id}
+fullnameOverride: ""
+serviceAccountName: default-editor
+team: ${team}
+
+image:
+  repository: ${sm_image}
+  tag: ${sm_version}

@@ -1,0 +1,31 @@
+Name: !ENV ${ORBIT_ENV_NAME::dev-env}
+EksSystemMastersRoles:
+-   !ENV ${ORBIT_ADMIN_ROLE::Admin}
+ScratchBucketArn: !SSM ${/orbit-f/dev-env/resources::ScratchBucketArn}
+UserPoolId: !SSM ${/orbit-f/dev-env/resources::UserPoolId}
+SharedEfsFsId: !SSM ${/orbit-f/dev-env/resources::SharedEfsFsId}
+SharedEfsSgId: !SSM ${/orbit-f/dev-env/resources::SharedEfsSgId}
+InstallSsmAgent: true
+Images:
+    JupyterUser:
+        Repository: !ENV ${ACCOUNT_ID::}.dkr.ecr.${AWS_DEFAULT_REGION::}.amazonaws.com/orbit-${ORBIT_ENV_NAME::dev-env}/jupyter-user
+        Version: !ENV ${VERSION::latest}
+    OrbitController:
+        Repository: !ENV ${ACCOUNT_ID::}.dkr.ecr.${AWS_DEFAULT_REGION::}.amazonaws.com/orbit-${ORBIT_ENV_NAME::dev-env}/orbit-controller
+        Version: !ENV ${VERSION::latest}
+    UtilityData:
+        Repository: !ENV ${ACCOUNT_ID::}.dkr.ecr.${AWS_DEFAULT_REGION::}.amazonaws.com/orbit-${ORBIT_ENV_NAME::dev-env}/utility-data
+        Version: !ENV ${VERSION::latest}
+Networking:
+    VpcId: !SSM ${/orbit-f/dev-env/resources::VpcId}
+    PublicSubnets: !SSM ${/orbit-f/dev-env/resources::PublicSubnets}
+    PrivateSubnets: !SSM ${/orbit-f/dev-env/resources::PrivateSubnets}
+    IsolatedSubnets: !SSM ${/orbit-f/dev-env/resources::IsolatedSubnets}
+    Data:
+        InternetAccessible: !ENV ${INTERNET_ACCESSIBLE::false}
+        NodesSubnets: !SSM ${/orbit-f/dev-env/resources::NodesSubnets}
+    Frontend:
+        LoadBalancersSubnets: !SSM ${/orbit-f/dev-env/resources::LoadBalancersSubnets}
+        SslCertArn: !SSM ${/orbit-f/dev-env/resources::SslCertArn}
+ManagedNodegroups: []
+Teams: []

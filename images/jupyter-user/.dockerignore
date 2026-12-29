@@ -1,0 +1,9 @@
+**/node_modules/
+**/__pycache__/
+**/.ipynb_checkpoints/
+.ipynb_checkpoints/
+.venv
+.vscode
+dev/
+.DS_Store
+**.egg-info
